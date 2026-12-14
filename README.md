@@ -18,13 +18,15 @@
   <a href="https://trendshift.io/repositories/19916?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-19916" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/19916/daily?language=C" alt="InterceptSuite%2FProxyBridge | Trendshift" width="250" height="55"/></a>
   &nbsp;
   <a href="https://trendshift.io/repositories/19916?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-19916" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/19916/monthly?language=C" alt="InterceptSuite%2FProxyBridge | Trendshift" width="250" height="55"/></a>
+  &nbsp;
+  <a href="https://trendshift.io/repositories/19916?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-19916" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/19916" alt="InterceptSuite%2FProxyBridge | Trendshift" width="250" height="55"/></a>
 </p>
 
 ProxyBridge is a free, open-source proxy client (Proxifier alternative) for **Windows**, **macOS**, **Linux**, **iOS** and **Android**. It forces the applications you choose to use a SOCKS5 or HTTP proxy for their TCP and UDP traffic, even apps with no proxy settings or that ignore them, with no changes to the app.
 
 > [!TIP]
-> **ProxyBridge routes your traffic - [InterceptSuite](https://interceptsuite.com) lets you see inside it.**
-> Full MITM proxy with SSL/TLS inspection, live request editing, scripting, and support for TCP, UDP, StartTLS, DTLS, QUIC and more. Built by the same team. [**Try InterceptSuite →**](https://interceptsuite.com)
+> **ProxyBridge routes your traffic - [InterceptSuite](https://interceptsuite.com/?utm_source=proxybridge) lets you see inside it.**
+> Full MITM proxy with SSL/TLS inspection, live request editing, scripting, and support for TCP, UDP, StartTLS, DTLS, QUIC and more. Built by the same team. [**Try InterceptSuite →**](https://interceptsuite.com/?utm_source=proxybridge)
 
 ## Table of Contents
 
@@ -44,45 +46,25 @@ ProxyBridge is a free, open-source proxy client (Proxifier alternative) for **Wi
   </a>
 </p>
 
-<p align="center">
-  <sub>Sponsored</sub><br/>
-  <a href="https://go.nodemaven.com/proxybridgeoct">
-    <img src="img/sponsors/nodemaven.jpg" alt="NodeMaven" width="800"/>
-  </a>
-</p>
-
-[**NodeMaven**](https://go.nodemaven.com/proxybridgeoct): The most efficient proxy provider for Web Scraping and Automation with the Highest Quality IP on the market.
-
-**Why NodeMaven?**
-
-- ZIP targeting
-- 99.9% uptime
-- IP filtering: all proxies have fraud score <97%
-- No KYC required
-- Unique free tools: Proxy Bandwidth Checker, Meta Tag Checker, IP Lookup and others!
-
-**Special codes for ProxyBridge users:**
-
-- `PB2X` - 2X traffic for Black Friday
-- `PB35` - 35% off Mobile and Residential Proxies
-- `PB25` - 25% off ISP (Static) Proxies
-
 ## Download
 
-<p align="center">
+<div align="center">
   <a href="https://proxybridge.interceptsuite.com/download/">
-    <strong>Download ProxyBridge</strong>
+    <img src="img/download-button.svg" alt="Download" height="42">
   </a>
-  <br/>
-  <sub>Windows x64 · macOS (x64 & arm64) · Linux (x64 & ARM64)</sub>
-</p>
+  &nbsp;&nbsp;
+  <a href="https://proxybridge.interceptsuite.com/docs/">
+    <img src="img/documentation-button.svg" alt="Documentation" height="42">
+  </a>
+</div>
 
-The Android and iOS are under testing right now, hence build version is not yet availabe till final release.
-The iOS and Android apps are in [iOS](iOS/README.md) and [Android](Android/README.md), with build steps in each README if you want to try. 
-
-<p align="center">
-  <a href="https://github.com/InterceptSuite/ProxyBridge/releases">Older versions</a>
-</p>
+| Platform | Requirements |
+| -------- | ------------ |
+| Windows | Windows 10 or 11 (x64), or Windows Server 2016 or later (x64) |
+| macOS | macOS 13 or later, Intel (x64) and Apple silicon (ARM64) |
+| Linux | x64 or ARM64, kernel 5.11 or later with BTF and cgroup v2 (Ubuntu 22.04, Debian 12, RHEL 9 and newer). WSL is not supported |
+| Android | Android 10 (API 29) or later |
+| iOS | iOS 16 or later |
 
 
 > [!CAUTION]
@@ -103,12 +85,12 @@ The iOS and Android apps are in [iOS](iOS/README.md) and [Android](Android/READM
 - [Windows screenshots](Windows/README.md#usage)
 - [Linux screenshots](Linux/README.md#gui-application)
 - [iOS screenshots](iOS/README.md#screenshots)
-- [Android app](Android/README.md)
+- [Android screenshots](Android/README.md#screenshots)
 
 
 ## Inspect redirected traffic with InterceptSuite
 
-**[InterceptSuite](https://interceptsuite.com)** is a cross-platform MITM proxy for inspecting, intercepting, and modifying network traffic. Use ProxyBridge to redirect application or system traffic to InterceptSuite's SOCKS5 proxy and inspect supported protocols in real time.
+**[InterceptSuite](https://interceptsuite.com/?utm_source=proxybridge)** is a cross-platform MITM proxy for inspecting, intercepting, and modifying network traffic. Use ProxyBridge to redirect application or system traffic to InterceptSuite's SOCKS5 proxy and inspect supported protocols in real time.
 
 With InterceptSuite, you can:
 
@@ -120,7 +102,7 @@ With InterceptSuite, you can:
 
 **ProxyBridge gets the traffic to the proxy. InterceptSuite gives you the tools to inspect and work with it.**
 
-[**Start your free trial — no credit card required →**](https://interceptsuite.com)
+[**Start your free trial — no credit card required →**](https://interceptsuite.com/?utm_source=proxybridge)
 
 ## License
 

@@ -331,6 +331,18 @@ BOOL pb_packet_send(const void *packet, UINT len, const WINDIVERT_ADDRESS *addr)
     PIPELINE *p = g_pipeline;
     if (!p) return WinDivertSend(windivert_handle, packet, len, NULL, addr);
     if (len > PB_BATCH_BYTES) { SetLastError(ERROR_INSUFFICIENT_BUFFER); return FALSE; }
+    /* Expanded UDP packets come from scratch storage. Sending them into the
+     * receive batch could overwrite the next, still unprocessed packet. Keep
+     * any preceding output ordered, then use separate send storage. */
+    for (int i = 0; p->building && i < PB_RECEIVE_SLOTS; i++) {
+        RECEIVE_SLOT *slot = &p->receives[i];
+        if (p->building == &slot->output &&
+            ((uintptr_t)packet < (uintptr_t)slot->storage ||
+             (uintptr_t)packet >= (uintptr_t)slot->storage + sizeof(slot->storage))) {
+            flush_send(p);
+            break;
+        }
+    }
     if (p->building && (p->building->count == PB_BATCH_COUNT || p->building->bytes + len > PB_BATCH_BYTES)) flush_send(p);
     if (!p->building) p->building = copy_batch(p);
     if (!p->building) { SetLastError(ERROR_NOT_ENOUGH_MEMORY); return FALSE; }

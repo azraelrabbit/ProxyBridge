@@ -9,7 +9,7 @@ typedef struct {
     BOOL connection;
     DWORD pid;
     UINT16 port;
-    char process[MAX_PROCESS_NAME], ip[64], info[128];
+    char process[MAX_PROCESS_NAME], ip[320], info[128];
     char message[LOG_BUFFER_SIZE];
 } PB_EVENT;
 static SRWLOCK g_event_lock;

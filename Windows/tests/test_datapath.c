@@ -249,6 +249,21 @@ static void test_buffer_io(PIPELINE *p, const WINDIVERT_ADDRESS *addr)
     CHECK(!first->output.addr[1].Outbound);
     flush_send(p); CHECK(!first->output.leased); remove_connection(63004, FALSE, FALSE); ProxyBridge_DeleteRule(rule);
 
+    /* A UDP header grows the first packet beyond its captured length. Its
+     * output must not overwrite the following packet in the receive batch. */
+    unsigned char expanded[62]; memset(expanded, 0x5A, sizeof(expanded));
+    packet4(expanded, 63007, 445, 18);
+    packet4(first->storage + 40, 63006, 445, 17);
+    memcpy(expected, first->storage + 40, sizeof(expected));
+    first->output.leased = TRUE; p->building = &first->output;
+    CHECK(pb_packet_send(expanded, sizeof(expanded), addr));
+    CHECK(p->building != &first->output);
+    CHECK(!memcmp(first->storage + 40, expected, sizeof(expected)));
+    CHECK(pb_packet_send(first->storage + 40, 40, addr));
+    CHECK(p->building->bytes == sizeof(expanded) + 40);
+    CHECK(!memcmp(p->building->data + sizeof(expanded), expected, sizeof(expected)));
+    flush_send(p);
+
     /* Pending read and write both finish cancellation before their buffers can
      * be freed. A cancelled write must not be retried as fresh traffic. */
     PIPELINE *q = calloc(1, sizeof(*q)); CHECK(q && io_init(q));
